@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+/* Eye-comfort custom styles and professional adjustments */
+
+@layer base {
+  body {
+    background-color: #0b0f19; /* Soft dark obsidian background to reduce glare and eye-fatigue */
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #f1f5f9;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Premium smooth custom scrollbar of Basrah Chemic engineers design */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.25);
+  border-radius: 9999px;
+  border: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.45);
+}
+
+/* Soft ambient animation templates */
+@keyframes softGlow {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05) translateY(-4px);
+    opacity: 0.95;
+  }
+}
+
+.aurora-glow-1 {
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, transparent 60%);
+}
+
+.aurora-glow-2 {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 60%);
+}
+
+/* Responsive subtle micro-interactions */
+.interactive-card {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.interactive-card:hover {
+  transform: translateY(-3px);
+  background-color: rgba(30, 41, 59, 0.4);
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 10px 30px -15px rgba(139, 92, 246, 0.15);
+}
+
+/* Fade-in animations */
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth active recall card flip dynamics */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* ☀️ LIGHT MODE (النظام النهاري) PROFESSIONAL STYLING OVERRIDES */
+body.light-mode {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.light-mode #app-root {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.light-mode #app-nav,
+.light-mode header {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(226, 232, 240, 1) !important;
+}
+
+.light-mode h1,
+.light-mode h2,
+.light-mode h3,
+.light-mode h4,
+.light-mode h5,
+.light-mode h6,
+.light-mode strong,
+.light-mode .text-white {
+  color: #0f172a !important;
+}
+
+.light-mode p,
+.light-mode span,
+.light-mode li {
+  color: #334155 !important;
+}
+
+.light-mode .text-slate-100,
+.light-mode .text-slate-200,
+.light-mode .text-slate-300,
+.light-mode .text-slate-400,
+.light-mode .text-zinc-350,
+.light-mode .text-zinc-400,
+.light-mode .text-zinc-500 {
+  color: #475569 !important;
+}
+
+/* Background cards transformation in light mode */
+.light-mode .bg-slate-900\/20,
+.light-mode .bg-slate-900\/40,
+.light-mode .bg-slate-900\/60,
+.light-mode .bg-slate-900\/90,
+.light-mode .bg-slate-950/80,
+.light-mode .bg-slate-950,
+.light-mode .bg-slate-800\/20,
+.light-mode .bg-slate-900\/30,
+.light-mode .bg-slate-800\/10,
+.light-mode #academic-uploader,
+.light-mode #history-box,
+.light-mode .interactive-card,
+.light-mode #bot-panel,
+.light-mode .p-8.rounded-2xl.border.border-slate-800\/80.bg-slate-900\/60 {
+  background-color: #ffffff !important;
+  border-color: rgba(226, 232, 240, 1) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Inputs and Forms in light mode */
+.light-mode input,
+.light-mode textarea,
+.light-mode select {
+  background-color: #fafbfc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+.light-mode input:focus,
+.light-mode textarea:focus,
+.light-mode select:focus {
+  border-color: #8b5cf6 !important;
+}
+
+.light-mode input::placeholder,
+.light-mode textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Lists and inner stats */
+.light-mode .border-slate-800,
+.light-mode .border-slate-850,
+.light-mode .border-slate-750 {
+  border-color: #e2e8f0 !important;
+}
+
+.light-mode .bg-indigo-505\/10,
+.light-mode .bg-gradient-to-tr.from-violet-500\/10,
+.light-mode .bg-indigo-500\/10 {
+  background-color: rgba(99, 102, 241, 0.1) !important;
+}
+
+/* Aurora adjustments for cream background */
+.light-mode .aurora-glow-1 {
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.04) 0%, transparent 60%) !important;
+}
+
+.light-mode .aurora-glow-2 {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.03) 0%, transparent 60%) !important;
+}
+
+/* active navigation tabs or submenus styling */
+.light-mode .bg-indigo-600,
+.light-mode .bg-violet-600 {
+  color: #ffffff !important;
+}
+
+.light-mode .text-rose-300 {
+  color: #e11d48 !important;
+}
+
+.light-mode .bg-rose-500\/5 {
+  background-color: #fff1f2 !important;
+  border-color: #ffe4e6 !important;
+}
+
+.light-mode #pricing-section .bg-slate-900\/40,
+.light-mode .p-6.rounded-2xl.border,
+.light-mode .p-8.rounded-2xl.border {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Landing specific cards & features */
+.light-mode #landing-container .bg-violet-500\/10 {
+  background-color: rgba(124, 58, 237, 0.08) !important;
+}
+
+.light-mode #landing-container .bg-fuchsia-600\/10 {
+  background-color: rgba(217, 70, 239, 0.08) !important;
+}
+
+.light-mode #faq-accordion div[id^="faq-"] {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+

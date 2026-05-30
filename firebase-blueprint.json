@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about secondary education users and authentication status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "educationLevel": { "type": "string", "enum": ["school", "high_school", "university", "advanced"] },
+        "subscriptionStatus": { "type": "string", "enum": ["free", "premium"] },
+        "summaryCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLogin": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Summary": {
+      "title": "Educational Summary and Study Materials",
+      "description": "The AI-generated study material including flashcards, questions, and notes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "educationLevel": { "type": "string" },
+        "fileName": { "type": "string" },
+        "summary": { "type": "string" },
+        "explanation": { "type": "string" },
+        "keyPoints": { "type": "array" },
+        "examQuestions": { "type": "array" },
+        "flashcards": { "type": "array" },
+        "keywords": { "type": "array" },
+        "studyNotes": { "type": "string" },
+        "revisionSheets": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title"]
+    },
+    "ActivityLog": {
+      "title": "User Activity Log",
+      "description": "Log entries of student activity (login, logouts, summaries).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Main user collection mapped by Firebase UID"
+    },
+    "/summaries/{summaryId}": {
+      "schema": "Summary",
+      "description": "AI-generated materials belonging to users"
+    },
+    "/activityLogs/{logId}": {
+      "schema": "ActivityLog",
+      "description": "System-wide user actions tracked for administrators"
+    }
+  }
+}

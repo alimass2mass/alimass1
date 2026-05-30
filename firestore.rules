@@ -1,0 +1,84 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Primitive Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == "oilinformation12333@gmail.com" ||
+        request.auth.token.email == "alisaifaldeen12@gmail.com"
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Validation helpers
+    function isValidUser(data) {
+      return data.uid is string && data.uid.size() <= 128 &&
+             data.email is string && data.email.size() <= 256 &&
+             (data.role == "student" || data.role == "teacher" || data.role == "admin") &&
+             (data.subscriptionStatus == "free" || data.subscriptionStatus == "premium");
+    }
+
+    function isValidSummary(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() <= 500 &&
+             data.category is string && data.category.size() <= 100 &&
+             data.educationLevel is string && data.educationLevel.size() <= 100;
+    }
+
+    function isValidActivityLog(data) {
+      return data.action is string && data.action.size() <= 100 &&
+             data.timestamp == request.time;
+    }
+
+    // Rules for /users/{userId}
+    match /users/{userId} {
+      allow read: if isSignedIn() && (isOwner(userId) || isAdmin());
+      allow create: if isSignedIn() && isOwner(userId) && isValidUser(incoming()) && incoming().createdAt == request.time;
+      allow update: if isSignedIn() && (isOwner(userId) || isAdmin()) && isValidUser(incoming()) && (
+        // Allow updating display properties, levels, counts, status
+        incoming().diff(existing()).affectedKeys().hasAny(['displayName', 'photoURL', 'educationLevel', 'subscriptionStatus', 'summaryCount', 'lastLogin'])
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Rules for /summaries/{summaryId}
+    match /summaries/{summaryId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() && incoming().userId == request.auth.uid && isValidSummary(incoming()) && incoming().createdAt == request.time;
+      allow update: if isSignedIn() && existing().userId == request.auth.uid && isValidSummary(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // Rules for /activityLogs/{logId}
+    match /activityLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn() && isValidActivityLog(incoming());
+      allow update, delete: if false;
+    }
+  }
+} rules_version = '2';

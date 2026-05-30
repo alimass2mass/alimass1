@@ -1,0 +1,6 @@
+{
+  "name": "StudyMind AI",
+  "description": "A modern AI-powered educational platform that generates summaries, Simplified explanations, active recall flashcards, practice questions, and structured Revision sheets with multilingual support and downloadable PDFs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

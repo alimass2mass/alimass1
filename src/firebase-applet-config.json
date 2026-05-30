@@ -1,0 +1,9 @@
+{
+  "apiKey": "dummy_api_key_study_mind_ai_fallback_sandbox",
+  "authDomain": "studymind-ai.firebaseapp.com",
+  "projectId": "studymind-ai-project",
+  "storageBucket": "studymind-ai.appspot.com",
+  "messagingSenderId": "1234567890",
+  "appId": "1:1234567890:web:abcdef123456",
+  "firestoreDatabaseId": "(default)"
+}
